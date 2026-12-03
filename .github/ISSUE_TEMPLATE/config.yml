@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题 / 部署求助
+    url: https://github.com/chekiye/paletteboard/issues
+    about: 先看看已有的 Issue 有没有同样的现象
