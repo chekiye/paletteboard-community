@@ -1,0 +1,37 @@
+name: paletteboard
+
+services:
+  paletteboard:
+    image: ghcr.io/chekiye/paletteboard:latest
+    container_name: paletteboard
+    restart: unless-stopped
+    ports:
+      - "3003:3000"
+    environment:
+      # 数据目录：data.json、备份、上传的图标、壁纸都放在这里
+      DATA_DIR: /data
+      # NAS 存储挂载点，用于 NAS 状态组件的磁盘用量
+      STORAGE_PATH: /storage
+      # 音乐库路径，音乐播放器组件读取
+      MUSIC_PATH: /music
+      # 容器内运行用户。留空即默认 1000:1000，和 ./data 目录属主不一致时改这里。
+      # 在宿主机上执行 `id` 可以查到自己的 UID/GID，例如 UID=1026、GID=100
+      # 就填 PUID=1026、PGID=100。入口脚本会按这两个值修正 /data 权限后再降权运行，
+      # 所以不需要给容器 root 权限（user: "0:0"）。
+      PUID: "1000"
+      PGID: "1000"
+      # 设为 off 可关闭后台服务健康巡检
+      # HEALTH_CHECK: "off"
+      # 存储健康组件零权限读取 /sys 与 /proc，不需要 privileged、cap_add 或
+      # devices 设备直通。NVMe/SATA 的磨损百分比需要 smartctl，本镜像刻意
+      # 不内置，组件会明确说明哪些指标读不到。
+    volumes:
+      - ./data:/data
+      # 只读挂载你的存储池，供 NAS 状态组件统计用量
+      - /vol1:/storage:ro
+      # 只读挂载音乐目录，不需要音乐组件可以删掉这行
+      - /path/to/music:/music:ro
+      # Docker 容器库组件需要读取 docker socket（只读）。
+      # 不挂载时容器库会提示“未连接 Docker”，其余功能不受影响。
+      # 请理解挂载它等于把宿主机 Docker 控制面（只读）暴露给容器。
+      # - /var/run/docker.sock:/var/run/docker.sock:ro
