@@ -17,11 +17,19 @@
 
 ---
 
+## [1.3.2] - 2026-12-03
+
+### 修复
+
+- **macOS 主题二级页的 Dock 区块乱码**：主题面板里重复出现的「Dock 常驻应用」入口受顶栏按钮尺寸约束，文字被压成竖排；Dock 管理本来就在 Dock 右侧的齿轮里，现已移除主题面板里的重复区块。
+- **每日影视 1x1 长标题被裁切**：1x1 卡片改为顶部对齐，标题固定两行、简介收紧为两行，长片名不再顶出卡片上缘。
+- **Docker 容器库支持 host 网络**：host 网络容器没有发布端口映射，现在通过容器内的只读查询读取进程实际监听的 socket 自动匹配端口（例如 qBittorrent 自定义的 9999、CD2 的 19798），不再依赖镜像声明的 `EXPOSE`；只有镜像没有 shell、查不到监听端口时，才回退到环境变量与 `EXPOSE`，并始终允许在卡片上手动改写端口。
+
 ## [1.3.1] - 2026-12-03
 
 ### 说明
 
-- **项目主页迁移**：文档、更新日志与问题反馈统一到本仓库。Docker 镜像发布地址不变（`ghcr.io/chekiye/paletteboard`），compose 不需要任何改动。
+- **项目主页迁移**：文档、更新日志与问题反馈统一到 [paletteboard-community](https://github.com/chekiye/paletteboard-community)。Docker 镜像发布地址不变，compose 不需要任何改动。
 - **许可证变更**：自本版起采用 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/) 附加分发条款——允许个人非商业使用、修改与自托管，禁止商业使用、再分发与用于 AI 模型训练。
 - 设置页「关于」的三个入口（仓库、更新日志、问题反馈）更新了指向。
 
