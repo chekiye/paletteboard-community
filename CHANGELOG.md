@@ -17,6 +17,10 @@
 
 ---
 
+## [1.5.0] - 2026-12-05
+
+music dual mode: local and online libraries, LX source import, online search and playlist import/syn
+
 ## [1.4.4] - 2026-12-05
 
 maintenance release
