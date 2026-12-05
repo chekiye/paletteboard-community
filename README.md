@@ -13,7 +13,7 @@ React 19 + Vite 6 前端，Express 5 后端，单容器部署，数据以 JSON �
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)：主版本号对应不兼容变更，次版本号对应新功能，修订号对应问题修复。生产环境建议固定到具体版本，而不是 `latest`：
 
 ```yaml
-image: ghcr.io/chekiye/paletteboard:1.4.3   # 固定版本，升级时手动改
+image: ghcr.io/chekiye/paletteboard:1.4.4   # 固定版本，升级时手动改
 # image: ghcr.io/chekiye/paletteboard:latest  # 跟随最新构建
 ```
 
