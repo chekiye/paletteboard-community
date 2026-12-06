@@ -17,6 +17,10 @@
 
 ---
 
+## [1.5.2] - 2026-12-07
+
+maintenance release
+
 ## [1.5.1] - 2026-12-06
 
 maintenance release
